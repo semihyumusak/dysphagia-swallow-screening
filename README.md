@@ -46,3 +46,21 @@ Komut: `python scripts/cluster_swallows.py data/zenodo results --center`
 
 ### Spektrogram özellikli kümeleme (`scripts/cluster_swallows_spectro.py`)
 Yutma başına süre-normalize log-spektrogram (4 kanal × 16×24), kişi içi merkezleme, PCA(30) + k-means. Katılımcı kimliği kNN doğruluğu 0,04 (etki giderilmiş). En iyi k=3 ama silhouette yalnızca **0,13** (önceki özelliklerden de düşük). Küme ortalamaları görsel olarak birbirine çok benzer; en küçük küme (K0, n=118) sağ kenarda parlak bir sütun gösteriyor, yani büyük olasılıkla kenar/filtre artefaktı, fizyolojik bir yutma tipi değil. Sonuç: bu veriyle de ayrık yutma kümesi kanıtlanamadı. Görseller: `docs/figures/swallow_cluster_spectra.png`, `swallow_clusters_spectro.png`.
+
+### Yutma paterni haritası: aday "atipik" yutmalar (`scripts/cluster_explore.py`)
+Her yutma için kanal başına zarf (Hilbert) özellikleri: tepe konumu, genlik, tepe sayısı, yayvanlık, kurtosis, kanallar arası gecikme. Kişi içi merkezleme, ardından GMM. k, görünüşe göre değil **bootstrap kararlılığına (ARI)** göre seçildi: k=2, ARI 0,82 (k≥4'te ≤0,35).
+
+![Yutma paterni haritası](docs/figures/swallow_pattern_map.png)
+
+| Küme | n | Patern |
+|---|---|---|
+| Tipik | 698 | A-P/S-I ivmesinde tek, erken, keskin tepe; yüksek genlik |
+| Aday atipik | 1 075 | Düşük genlik, yayvan, çok tepeli; sonda ikinci bir enerji artışı (olası parçalı yutma / ek temizleme yutkunması) |
+
+Bu ayrım hiyoid-larinks hareketinin azalması ve parçalı yutma gibi disfajide bildirilen özelliklerle **uyumlu bir hipotez**. Ama:
+- Veride VFSS/PAS (aspirasyon) etiketi yok; kümelerin klinik riskle ilişkisi **doğrulanmadı**.
+- İki küme sürekli bir dağılımın iki ucu; silhouette düşük (~0,05). Net ayrık gruplar yok.
+- Genlik kişi içinde normalize edildi: "kişinin kendi ortalamasına göre zayıf yutma" anlamına gelir.
+- Tüm katılımcılar disfajili; sağlıklı karşılaştırma yok. Katılımcı başına atipik oranı medyan 0,65 (IQR 0,38–0,80).
+
+Doğrulama yolu: IEEE (terapist etiketli) veride atipik oranın disfaji grubunda yüksek olup olmadığını test etmek; uzun vadede PAS etiketli VFSS ile.
