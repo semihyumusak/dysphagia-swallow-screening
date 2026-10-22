@@ -1,0 +1,18 @@
+# IEEE DataPort veri setinin gerçek sütun/anahtar adlarına göre BURAYI düzenleyin.
+# `python -m dysphagia inspect --data DATA_DIR` çıktısına bakarak doldurun.
+manifest: trial_manifest.csv
+participants: participant_metadata.csv
+columns:
+  subject_id: subject_id
+  trial_id: trial_id
+  task: task                 # örn. IDDSI_4, IDDSI_2, IDDSI_0, cough, speech_1, vowel_a ...
+  strain_path: strain_path   # JSONL dosya yolu (DATA_DIR'e göre göreli)
+  audio_path: audio_path     # WAV dosya yolu
+participant_columns:
+  subject_id: subject_id
+  dysphagia: dysphagia       # terapist etiketi (0/1 veya yes/no)
+strain_jsonl:
+  time_key: t
+  channel_keys: [ch1, ch2]   # hyoid üstü, ~5 cm altı
+  fs_hz: 100                 # sayfada belirtilmemiş; metadata'dan doğrulayın
+swallow_task_prefixes: ["IDDSI", "swallow"]
