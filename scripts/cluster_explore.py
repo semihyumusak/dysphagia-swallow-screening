@@ -20,7 +20,7 @@ from dysphagia.swallow_detect import FS, SOS, load_chunk  # noqa: E402
 
 data, out = Path(sys.argv[1]), Path(sys.argv[2])
 NAMES = ["mikrofon", "A-P", "S-I", "M-L"]
-rows, subj, dur, envs = [], [], [], []
+rows, subj, dur, envs, ids = [], [], [], [], []
 for npy in sorted((data / "signals").glob("*.npy")):
     csv = data / "labels" / (npy.stem + ".csv")
     if not csv.exists():
@@ -43,11 +43,12 @@ for npy in sorted((data / "signals").glob("*.npy")):
                   (en > 0.5 * en.max()).mean()]              # yarı-maks genişlik oranı
         lags = [(env[:, c].argmax() - env[:, 1].argmax()) / FS for c in (0, 2, 3)]
         f += lags
-        rows.append(f); subj.append(npy.stem[:5]); dur.append(T)
+        rows.append(f); subj.append(npy.stem[:5]); dur.append(T); ids.append((npy.stem, s, e))
         envs.append(np.stack([np.interp(np.linspace(0, len(en) - 1, 100), np.arange(len(en)), env[:, c]) for c in range(4)]))
-F, subj, dur, envs = np.array(rows), np.array(subj), np.array(dur), np.array(envs)
+F, subj, dur, envs, ids = np.array(rows), np.array(subj), np.array(dur), np.array(envs), np.array(ids, dtype=object)
 keep = np.array([(subj == s_).sum() >= 3 for s_ in subj])
-F, subj, dur, envs = F[keep], subj[keep], dur[keep], envs[keep]
+F, subj, dur, envs, ids = F[keep], subj[keep], dur[keep], envs[keep], ids[keep]
+F_raw = F.copy()
 for sid in np.unique(subj):  # kişi içi merkezleme
     m = subj == sid
     F[m] -= F[m].mean(0)
@@ -120,3 +121,6 @@ for k in range(best):
 # Katılımcı düzeyi: atipik yutma oranı dağılımı
 rate = np.array([(lab[subj == s_] == risk).mean() for s_ in np.unique(subj)])
 print(f"katılımcı başına atipik oranı: medyan={np.median(rate):.2f} IQR=({np.percentile(rate,25):.2f}-{np.percentile(rate,75):.2f}) >%75 olan={np.mean(rate>.75):.2f}")
+
+np.savez(out / "cluster_explore.npz", F_raw=F_raw, Z=Z, Zp=Zp, lab=lab, risk=risk, subj=subj, dur=dur,
+         envs=envs, rec=np.array([i[0] for i in ids]), start=np.array([i[1] for i in ids]), end=np.array([i[2] for i in ids]))

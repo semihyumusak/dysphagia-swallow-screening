@@ -64,3 +64,17 @@ Bu ayrım hiyoid-larinks hareketinin azalması ve parçalı yutma gibi disfajide
 - Tüm katılımcılar disfajili; sağlıklı karşılaştırma yok. Katılımcı başına atipik oranı medyan 0,65 (IQR 0,38–0,80).
 
 Doğrulama yolu: IEEE (terapist etiketli) veride atipik oranın disfaji grubunda yüksek olup olmadığını test etmek; uzun vadede PAS etiketli VFSS ile.
+
+## Sade özet: grafikler ne söylüyor?
+(`python scripts/cluster_explore.py data/zenodo results` → `python scripts/plain_figures.py data/zenodo results docs/figures`)
+
+**1. İki tür yutma var.** Boyna takılan sensör, gırtlağın yutma sırasındaki hareketini ölçüyor. Bazı yutmalarda tek, güçlü bir hareket görülüyor (mavi). Bazılarında ise hareket zayıf ve birkaç küçük parçaya bölünmüş (turuncu).
+![Örnek yutmalar](docs/figures/plain_1_ornek_yutmalar.png)
+
+**2. Fark güç ve parçalanmada, süre aynı.** Atipik yutmalar, kişinin kendi ortalamasına göre yaklaşık %30 daha zayıf (%87'ye karşı %124) ve bir hareket tepesi daha fazla (3'e karşı 2). Yutma süreleri neredeyse eşit.
+![Grup farkları](docs/figures/plain_2_grup_farklari.png)
+
+**3. Hastaların çoğunda atipik yutmalar ağırlıkta.** 209 hastanın %38'inde yutmaların dörtte üçünden fazlası atipik.
+![Hasta bazında](docs/figures/plain_3_hasta_bazinda.png)
+
+**Önemli uyarı:** Bu iki grubu bilgisayar etiket olmadan buldu. "Atipik" grubun gerçekten daha riskli olduğu (ör. aspirasyon) **kanıtlanmadı**: veride röntgen/aspirasyon etiketi yok ve tüm katılımcılar zaten disfaji hastası. Bu bir hipotez; IEEE verisi (sağlıklı + disfajili) ile test edilecek.
