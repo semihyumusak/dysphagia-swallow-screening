@@ -39,3 +39,7 @@ Gerçek hastalarda kullanım yol haritası: [docs/ROADMAP.md](docs/ROADMAP.md)
 1. **Yutma olayı tespiti** (`python -m dysphagia zenodo --data data/zenodo`): 0,4 sn pencere, 4 kanal (mikrofon + 3 eksen ivme), HistGradientBoosting, katılımcıya göre 5-kat CV. Pencere AUROC 0,84 (%95 GA 0,82–0,85); olay düzeyinde (eşik 0,6) duyarlılık 0,92, kesinlik 0,57. Kesinlik düşük: yanlış alarmlar fazla. Bu ön sonuçtur, hiperparametre ayarı veya sinir ağı denenmedi. Ayrıntı: `docs/figures/zenodo_metrics.json`.
 2. **Yutmaların kümelenmesi** (`scripts/cluster_swallows.py`): `docs/figures/swallow_clusters.png`, `swallow_clusters_by_subject.png`.
    Yorum: silhouette 0,21 (zayıf). Kümeler çoğunlukla toplam sinyal enerjisine (kanal kazancı/temas) göre ayrışıyor; klinik bir yutma tipine karşılık geldiği **gösterilmedi**. Aynı katılımcının yutmaları bir arada kümeleniyor, yani katılımcı/oturum etkisi baskın.
+
+### Kişi içi normalizasyonlu kümeleme (`--center`)
+Her katılımcının özellik ortalaması çıkarıldı (≥3 yutması olanlar; 1.774 yutma). Katılımcı kimliğini tahmin eden kNN doğruluğu **0,33 → 0,03** düştü (rastgele ≈ 0,008), yani katılımcı etkisi büyük ölçüde giderildi. Sonuç: silhouette 0,17, en iyi k=2; gömme tek bir sürekli bulut ve ayrım yalnızca "kişinin ortalamasının üstünde/altında enerji". Yani bu özelliklerle **ayrık yutma kümeleri yok**; görünen yapı katılımcı/sensör farkıydı. Görseller: `docs/figures/swallow_clusters_centered.png`, `..._by_subject_centered.png`.
+Komut: `python scripts/cluster_swallows.py data/zenodo results --center`
