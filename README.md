@@ -32,3 +32,10 @@ PYTHONPATH=src python -m pytest
 - Kişi-bağımsız doğrulama şart; deneme bazlı rastgele bölme sızıntı yapar (kodda `StratifiedGroupKFold`).
 
 Gerçek hastalarda kullanım yol haritası: [docs/ROADMAP.md](docs/ROADMAP.md)
+
+## Açık veri ile ek çalışma: Zenodo 4539695 (HRCA, CC BY 4.0)
+248 disfajili hasta, 3 144 yutma; **sağlıklı kontrol ve hasta-düzeyi etiket yok**, bu yüzden disfaji sınıflandırması yapılamaz. Yapılanlar:
+
+1. **Yutma olayı tespiti** (`python -m dysphagia zenodo --data data/zenodo`): 0,4 sn pencere, 4 kanal (mikrofon + 3 eksen ivme), HistGradientBoosting, katılımcıya göre 5-kat CV. Pencere AUROC 0,84 (%95 GA 0,82–0,85); olay düzeyinde (eşik 0,6) duyarlılık 0,92, kesinlik 0,57. Kesinlik düşük: yanlış alarmlar fazla. Bu ön sonuçtur, hiperparametre ayarı veya sinir ağı denenmedi. Ayrıntı: `docs/figures/zenodo_metrics.json`.
+2. **Yutmaların kümelenmesi** (`scripts/cluster_swallows.py`): `docs/figures/swallow_clusters.png`, `swallow_clusters_by_subject.png`.
+   Yorum: silhouette 0,21 (zayıf). Kümeler çoğunlukla toplam sinyal enerjisine (kanal kazancı/temas) göre ayrışıyor; klinik bir yutma tipine karşılık geldiği **gösterilmedi**. Aynı katılımcının yutmaları bir arada kümeleniyor, yani katılımcı/oturum etkisi baskın.
